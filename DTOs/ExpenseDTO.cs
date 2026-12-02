@@ -12,7 +12,7 @@ namespace ExpenseTrackerAPI.DTOs
         public string? Description { get; set; }
         [EnumDataType(typeof(ExpenseCategory), ErrorMessage = "Invalid expense category.")]
         public ExpenseCategory Category { get; set; }
-
-        public DateTime Date { get; set; }
+        [Required]
+        public DateTime? Date { get; set; }
     }
 }

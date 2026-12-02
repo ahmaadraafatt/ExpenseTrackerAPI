@@ -29,7 +29,7 @@ namespace ExpenseTrackerAPI.Controllers
                                      .AsNoTracking()
                                      .Where(e => !expenseCategory.HasValue || e.Category == expenseCategory.Value)
                                      .Where(e => !startDate.HasValue || e.Date >= startDate.Value)
-                                     .Where(e => !endDate.HasValue || e.Date < endDate.Value.AddDays(1));
+                                     .Where(e => !endDate.HasValue || e.Date < endDate.Value.Date.AddDays(1));
             var totalCount = await filteredExpenses.CountAsync();
             var expenses = await filteredExpenses
                                      .OrderBy(e => e.Id)
@@ -100,7 +100,7 @@ namespace ExpenseTrackerAPI.Controllers
             var filteredExpenses = _dbContext.Expenses
                                              .AsNoTracking()
                                              .Where(e => !startDate.HasValue || e.Date >= startDate.Value)
-                                             .Where(e => !endDate.HasValue || e.Date < endDate.Value.AddDays(1));
+                                             .Where(e => !endDate.HasValue || e.Date < endDate.Value.Date.AddDays(1));
             var expenses = await filteredExpenses
                                            .GroupBy(e => e.Category)
                                            .Select(g => new
