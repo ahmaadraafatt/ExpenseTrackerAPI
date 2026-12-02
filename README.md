@@ -3,7 +3,6 @@
 A RESTful Web API built with **ASP.NET Core 9** and **Entity Framework Core** for managing personal expenses. It supports full CRUD operations, filtering by category and date range, pagination, and a spending summary grouped by category.
 
 ![Swagger UI](docs/swagger.png)
-
 ## Features
 
 - Create, retrieve, update, and delete expenses.
